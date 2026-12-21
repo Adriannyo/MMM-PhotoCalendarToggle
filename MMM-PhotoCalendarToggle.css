@@ -1,21 +1,49 @@
-/* Subtle, touch-friendly styling for MMM-PhotoCalendarToggle */
+/* Fullscreen built-in slideshow + touch controls for MMM-PhotoCalendarToggle */
 
 .pct-root {
   pointer-events: none;
 }
 
-/* Dim background wallpaper slightly when calendar is open for readability */
-body.pct-mode-calendar .MMM-Wallpaper {
-  filter: brightness(0.35);
-  transition: filter 0.5s ease;
+/* Fullscreen background slideshow layer */
+.pct-slideshow-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #000;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 0.6s ease, filter 0.5s ease;
 }
 
+.pct-slideshow-bg.pct-bg-hidden {
+  opacity: 0;
+}
+
+.pct-slide-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+}
+
+.pct-slide-img.pct-visible {
+  opacity: 1;
+}
+
+/* Dim background slightly when calendar is open for readability */
+body.pct-mode-calendar .pct-slideshow-bg,
+body.pct-mode-calendar .MMM-Wallpaper {
+  filter: brightness(0.32);
+}
+
+body.pct-mode-wallpaper .pct-slideshow-bg,
 body.pct-mode-wallpaper .MMM-Wallpaper {
   filter: brightness(1);
-  transition: filter 0.5s ease;
 }
 
-/* Optional return-to-photos button in calendar mode */
+/* Return-to-photos button in calendar mode */
 .pct-return-btn {
   pointer-events: auto;
   position: fixed;
@@ -49,4 +77,18 @@ body.pct-mode-wallpaper .MMM-Wallpaper {
   color: rgba(255, 255, 255, 0.8);
   font-size: 13px;
   letter-spacing: 0.02em;
+}
+
+/* Make MagicMirror²'s body transparent so the slideshow fills edge-to-edge */
+html,
+body {
+  background: transparent !important;
+}
+
+.pct-slideshow-bg {
+  z-index: 0 !important;
+}
+
+.region {
+  z-index: 1;
 }
