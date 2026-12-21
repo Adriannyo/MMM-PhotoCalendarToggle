@@ -1,0 +1,13 @@
+# OAuth credentials & tokens (NEVER commit these)
+scripts/credentials.json
+scripts/token.json
+
+# Downloaded personal photos
+photos/*
+!photos/.gitkeep
+
+# Node / Python / OS artifacts
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store

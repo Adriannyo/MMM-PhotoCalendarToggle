@@ -1,0 +1,15 @@
+{
+  "name": "mmm-photocalendartoggle",
+  "version": "1.0.0",
+  "description": "MagicMirror² module that shows a photo wallpaper slideshow by default, reveals the calendar on screen tap, and returns to the slideshow after a 5-minute timeout.",
+  "main": "MMM-PhotoCalendarToggle.js",
+  "license": "MIT",
+  "keywords": [
+    "magicmirror",
+    "raspberry-pi",
+    "smart-display",
+    "google-photos",
+    "touchscreen",
+    "calendar"
+  ]
+}
