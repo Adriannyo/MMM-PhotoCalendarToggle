@@ -1,5 +1,14 @@
 /* Fullscreen built-in slideshow + touch controls for MMM-PhotoCalendarToggle */
 
+html,
+body {
+  background: transparent !important;
+}
+
+.region {
+  z-index: 1;
+}
+
 .pct-root {
   pointer-events: none;
 }
@@ -8,7 +17,7 @@
 .pct-slideshow-bg {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0 !important;
   background: #000;
   overflow: hidden;
   pointer-events: none;
@@ -30,6 +39,39 @@
 
 .pct-slide-img.pct-visible {
   opacity: 1;
+}
+
+/* Subtle top fade so clock/weather stay readable on bright photos */
+body.pct-mode-wallpaper .pct-slideshow-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.12) 22%,
+    rgba(0, 0, 0, 0) 38%
+  );
+  pointer-events: none;
+}
+
+/* Crisp dark stroke/shadow around overlay text in wallpaper mode */
+body.pct-mode-wallpaper .module.clock,
+body.pct-mode-wallpaper .module.weather {
+  color: #ffffff;
+  text-shadow:
+    -1px -1px 0 rgba(0, 0, 0, 0.85),
+     1px -1px 0 rgba(0, 0, 0, 0.85),
+    -1px  1px 0 rgba(0, 0, 0, 0.85),
+     1px  1px 0 rgba(0, 0, 0, 0.85),
+     0px  2px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* Brighten MagicMirror²'s dim gray text for date/forecast labels */
+body.pct-mode-wallpaper .module.clock .dimmed,
+body.pct-mode-wallpaper .module.weather .dimmed,
+body.pct-mode-wallpaper .module.weather header {
+  color: rgba(255, 255, 255, 0.92);
 }
 
 /* Dim background slightly when calendar is open for readability */
@@ -77,18 +119,4 @@ body.pct-mode-wallpaper .MMM-Wallpaper {
   color: rgba(255, 255, 255, 0.8);
   font-size: 13px;
   letter-spacing: 0.02em;
-}
-
-/* Make MagicMirror²'s body transparent so the slideshow fills edge-to-edge */
-html,
-body {
-  background: transparent !important;
-}
-
-.pct-slideshow-bg {
-  z-index: 0 !important;
-}
-
-.region {
-  z-index: 1;
 }
